@@ -21,7 +21,7 @@ export const featuredProject: FeaturedProject = {
     },
     {
       title: "Tested against real Postgres.",
-      body: "xUnit integration tests run on Testcontainers in GitHub Actions. An Angular dashboard served by the API is in progress.",
+      body: "xUnit integration tests run on Testcontainers in GitHub Actions. An Angular dashboard with session sign-in is built into the Docker image and served by the API.",
     },
   ],
   invariants: [
