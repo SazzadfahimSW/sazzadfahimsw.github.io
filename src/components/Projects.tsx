@@ -38,14 +38,19 @@ export function Projects() {
               <Tags items={p.tags} label="Technologies" />
             </div>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <ButtonLink variant="primary" href={p.links[0].href} external>
-                <GitHubIcon />
-                {p.links[0].label}
-              </ButtonLink>
-              <ButtonLink href={p.links[1].href} external>
-                <BookIcon />
-                {p.links[1].label}
-              </ButtonLink>
+              {p.links.map((link, i) => (
+                <ButtonLink
+                  key={link.href}
+                  variant={i === 0 ? "primary" : undefined}
+                  href={link.href}
+                  external
+                >
+                  {link.icon === "github" ? <GitHubIcon /> : null}
+                  {link.icon === "book" ? <BookIcon /> : null}
+                  {link.icon === "external" ? <ArrowUpRightIcon /> : null}
+                  {link.label}
+                </ButtonLink>
+              ))}
             </div>
           </div>
           <div className="border-t border-line bg-bg-alt/60 p-6 sm:p-8 lg:border-l lg:border-t-0">

@@ -3,9 +3,9 @@ import type { FeaturedProject, WorkProject } from "./types";
 export const featuredProject: FeaturedProject = {
   name: "ledger-core",
   tagline:
-    "A double-entry ledger service in ASP.NET Core and PostgreSQL. The feature surface is small on purpose: correctness under concurrency and failure is the point.",
+    "A deployed double-entry ledger with an Angular console. The feature surface is small on purpose: correctness under concurrency and failure is the point, and the console lets you watch it hold.",
   status: "Personal",
-  stack: "C# · ASP.NET Core · PostgreSQL · Docker",
+  stack: "C# · ASP.NET Core · PostgreSQL · Angular · Docker",
   points: [
     {
       title: "Rules live in the database.",
@@ -21,7 +21,11 @@ export const featuredProject: FeaturedProject = {
     },
     {
       title: "Tested against real Postgres.",
-      body: "xUnit integration tests run on Testcontainers in GitHub Actions. An Angular dashboard with session sign-in is built into the Docker image and served by the API.",
+      body: "54 xUnit integration tests run on Testcontainers in GitHub Actions, including one that fails if the naive strategy ever stops losing money.",
+    },
+    {
+      title: "Two ways in, one way to authorize.",
+      body: "Session sign-in for people and scoped API keys for machines resolve to the same per-workspace roles. The Angular console is built into the Docker image and served by the API.",
     },
   ],
   invariants: [
@@ -30,8 +34,9 @@ export const featuredProject: FeaturedProject = {
     "An acknowledged transfer is never applied twice.",
     "A stored balance always equals the sum of that account's lines.",
     "No entry is modified or deleted after it is written.",
+    "An account is only reachable from inside its own workspace.",
   ],
-  invariantsNote: "Every test in the repository checks one of these.",
+  invariantsNote: "Each one has a test that fails if it stops being true.",
   tags: [
     "ASP.NET Core",
     "C#",
@@ -45,25 +50,29 @@ export const featuredProject: FeaturedProject = {
     "Angular",
   ],
   links: [
-    { label: "View the code", href: "https://github.com/SazzadfahimSW/ledger-core" },
+    { label: "Open the live app", href: "https://ledger-core-3b66.onrender.com", icon: "external" },
+    { label: "View the code", href: "https://github.com/SazzadfahimSW/ledger-core", icon: "github" },
     {
       label: "Design decisions",
       href: "https://github.com/SazzadfahimSW/ledger-core/blob/master/docs/decisions.md",
+      icon: "book",
     },
   ],
   benchmark: {
     title: "ledger-core · concurrency benchmark",
     setup: "// 200 transfers, 20 concurrent, one hot account",
     rows: [
-      { strategy: "row lock", throughput: "105 /s", retries: "0" },
-      { strategy: "serializable", throughput: "80 /s", retries: "420" },
-      { strategy: "optimistic", throughput: "68 /s", retries: "441" },
+      { strategy: "row lock", throughput: "78 /s", retries: "0" },
+      { strategy: "optimistic", throughput: "44 /s", retries: "727" },
+      { strategy: "serializable", throughput: "42 /s", retries: "845" },
     ],
     checks: [
       "debits = credits on every entry",
       "no transfer applied twice",
       "balances reconcile with the journal",
+      "the source account never goes negative",
     ],
+    note: "A fourth strategy, naive, checks the balance before the transaction opens. Under the same load it commits 33 transfers against a balance covering 24 and ends $900 overdrawn. It ships as the control, with a test that fails if it ever stops failing.",
   },
 };
 

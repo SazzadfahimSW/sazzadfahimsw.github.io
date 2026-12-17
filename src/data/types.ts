@@ -1,6 +1,7 @@
 export type LinkItem = {
   label: string;
   href: string;
+  icon?: "github" | "book" | "external";
 };
 
 export type Profile = {
@@ -53,6 +54,7 @@ export type FeaturedProject = {
     setup: string;
     rows: BenchmarkRow[];
     checks: string[];
+    note?: string;
   };
 };
 

@@ -5,9 +5,11 @@ export function BenchmarkCard({ benchmark }: { benchmark: FeaturedProject["bench
     .map((r) => `${r.strategy} ${r.throughput.replace(" /s", " per second")} with ${r.retries} retries`)
     .join(", ");
 
+  const label = benchmark.note ? `${summary}. ${benchmark.note}` : summary;
+
   return (
     <figure
-      aria-label={`${benchmark.title}: ${summary}`}
+      aria-label={`${benchmark.title}: ${label}`}
       className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1220] font-mono text-[12.5px] text-slate-300 shadow-[0_24px_60px_-24px_rgb(15_23_42/0.55)] ring-1 ring-white/5"
     >
       <div aria-hidden="true" className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
@@ -43,6 +45,11 @@ export function BenchmarkCard({ benchmark }: { benchmark: FeaturedProject["bench
             </li>
           ))}
         </ul>
+        {benchmark.note ? (
+          <p className="mt-4 border-t border-white/5 pt-4 text-[11.5px] leading-relaxed text-slate-500">
+            {benchmark.note}
+          </p>
+        ) : null}
       </div>
     </figure>
   );
