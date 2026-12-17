@@ -4,7 +4,7 @@ export const featuredProject: FeaturedProject = {
   name: "ledger-core",
   tagline:
     "A double-entry ledger service in ASP.NET Core and PostgreSQL. The feature surface is small on purpose: correctness under concurrency and failure is the point.",
-  status: "Personal · ongoing",
+  status: "Personal",
   stack: "C# · ASP.NET Core · PostgreSQL · Docker",
   points: [
     {
