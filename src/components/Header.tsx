@@ -67,7 +67,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={active === item.href ? "true" : undefined}
-              className={`rounded-md px-3 py-2 text-[14.5px] transition-colors hover:text-fg ${
+              className={`rounded-md px-3 py-2 text-[14.5px] font-medium transition-colors hover:text-fg ${
                 active === item.href ? "text-fg" : "text-fg-2"
               }`}
             >
@@ -82,7 +82,7 @@ export function Header() {
             href={profile.resumeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-accent px-3.5 text-[14.5px] font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
           >
             Résumé
           </a>
@@ -110,7 +110,7 @@ export function Header() {
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-2 py-3 text-[15px] text-fg-2 hover:bg-bg-alt hover:text-fg"
+                className="block rounded-md px-2 py-3 text-[15px] font-medium text-fg-2 hover:bg-bg-alt hover:text-fg"
               >
                 {item.label}
               </a>
