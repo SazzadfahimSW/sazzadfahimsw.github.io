@@ -3,7 +3,7 @@ import type { FeaturedProject, WorkProject } from "./types";
 export const featuredProject: FeaturedProject = {
   name: "ledger-core",
   tagline:
-    "A double-entry ledger service in ASP.NET Core and PostgreSQL. The feature surface is small on purpose: correctness under concurrency and failure is the point.",
+    "A double-entry ledger service in ASP.NET Core and PostgreSQL. It does a few things on purpose, and focuses on staying correct when requests race or fail.",
   status: "Personal",
   stack: "C# · ASP.NET Core · PostgreSQL · Angular · Docker",
   points: [
@@ -12,7 +12,7 @@ export const featuredProject: FeaturedProject = {
       body: "A deferred constraint trigger keeps every entry balanced, triggers make the journal append-only, and a composite foreign key makes a line in the wrong currency impossible.",
     },
     {
-      title: "Concurrency is measured, not assumed.",
+      title: "I measured four concurrency strategies against the same race.",
       body: "Row locks, serializable isolation with retry and jitter, and optimistic versioning are each benchmarked against a race that lets naive code overdraw an account.",
     },
     {

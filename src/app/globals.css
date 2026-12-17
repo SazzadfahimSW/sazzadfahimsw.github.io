@@ -180,4 +180,9 @@
   .no-print {
     display: none !important;
   }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
