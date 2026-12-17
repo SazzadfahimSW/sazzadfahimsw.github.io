@@ -35,7 +35,7 @@ export function Contact() {
               </ButtonLink>
               <ButtonLink href={profile.resumeHref} external>
                 <DownloadIcon />
-                Résumé (PDF)
+                Resume (PDF)
               </ButtonLink>
               <ButtonLink href={profile.linkedin} external>
                 <LinkedInIcon />

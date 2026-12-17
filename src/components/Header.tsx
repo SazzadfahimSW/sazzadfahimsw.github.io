@@ -84,7 +84,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="hidden h-9 items-center rounded-lg bg-accent px-3.5 text-[14.5px] font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
           >
-            Résumé
+            Resume
           </a>
           <button
             type="button"
@@ -124,7 +124,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               className="mt-2 flex justify-center rounded-lg bg-accent px-4 py-3 text-[15px] font-medium text-white"
             >
-              Download résumé
+              Download resume
             </a>
           </li>
         </ul>

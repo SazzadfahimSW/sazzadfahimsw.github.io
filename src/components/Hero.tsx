@@ -31,7 +31,7 @@ export function Hero() {
             <div className="animate-fade-up mt-8 grid grid-cols-2 gap-2.5 [animation-delay:240ms] sm:flex sm:flex-wrap">
               <ButtonLink variant="primary" href={profile.resumeHref} external>
                 <DownloadIcon />
-                Download résumé
+                Download resume
               </ButtonLink>
               <ButtonLink href={`mailto:${profile.email}`}>
                 <MailIcon />
