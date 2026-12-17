@@ -3,349 +3,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Sazzad Hossain — Software Engineer</title>
-<meta name="description" content="Muhammad Sazzad Hossain — software engineer in Dhaka building backend services in C# and ASP.NET Core, multi-tenant SaaS across .NET and the MERN stack, and Dynamics 365 solutions.">
+<title>Muhammad Sazzad Hossain · Software Engineer (.NET Backend)</title>
+<meta name="description" content="Muhammad Sazzad Hossain is a software engineer in Dhaka building backend services in C# and ASP.NET Core, multi-tenant SaaS, and Dynamics 365 solutions for Australian clients.">
+<meta name="author" content="Muhammad Sazzad Hossain">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sazzadfahimsw.github.io/">
+<meta property="og:title" content="Muhammad Sazzad Hossain · Software Engineer (.NET Backend)">
+<meta property="og:description" content="Backend services in C# and ASP.NET Core, multi-tenant SaaS, and ledger-core, a double-entry ledger built for correctness under concurrency.">
+<link rel="canonical" href="https://sazzadfahimsw.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0E1A2C;--bg2:#13253D;--bg3:#0A1422;
-    --ivory:#F1ECE1;--slate:#90A0B6;--brass:#CBA86A;--brass-dim:#9C8350;
-    --line:rgba(203,168,106,.16);--line2:rgba(255,255,255,.07);--maxw:1120px;
+    --bg:#ffffff;--bg-soft:#f6f8fb;--surface:#ffffff;--border:#e3e8ef;--border-strong:#cfd7e3;
+    --text:#0f172a;--text-2:#475569;--text-3:#64748b;
+    --accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:#eff4ff;--accent-text:#1d4ed8;
+    --ok:#15803d;--ok-soft:#ecfdf3;
+    --code-bg:#0f172a;--code-text:#e2e8f0;--code-dim:#94a3b8;--code-line:#1e293b;
+    --radius:12px;--maxw:1080px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1120;--bg-soft:#0f172a;--surface:#111a2e;--border:#1f2a40;--border-strong:#2b3852;
+      --text:#e6ebf3;--text-2:#a8b3c5;--text-3:#8391a7;
+      --accent:#3b74e6;--accent-hover:#5a8bef;--accent-soft:#16233f;--accent-text:#8fb1f5;
+      --ok:#4ade80;--ok-soft:#10261a;
+      --code-bg:#070c18;--code-line:#1a2438;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ivory);font-family:"Inter",system-ui,sans-serif;
-    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 36px;position:relative;z-index:2}
-  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:500}
+  svg{display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+  .skip:focus{left:16px}
 
-  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .glow{position:fixed;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.55}
-  .glow.a{width:560px;height:560px;top:-160px;left:-120px;background:radial-gradient(circle,rgba(203,168,106,.34),transparent 65%);animation:float1 16s ease-in-out infinite}
-  .glow.b{width:620px;height:620px;top:240px;right:-220px;background:radial-gradient(circle,rgba(58,104,168,.40),transparent 65%);animation:float2 20s ease-in-out infinite}
-  @keyframes float1{50%{transform:translate(60px,40px) scale(1.08)}}
-  @keyframes float2{50%{transform:translate(-50px,60px) scale(1.06)}}
+  header.nav{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;position:relative}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .brand .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.02em}
+  .nav-links{display:flex;align-items:center;gap:2px}
+  .nav-links a{font-size:14px;color:var(--text-2);padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+  .nav-links a:hover{color:var(--text);background:var(--bg-soft)}
+  .nav-links a.btn{margin-left:10px;color:#fff;padding:7px 14px}
+  .nav-links a.btn:hover{background:var(--accent-hover)}
+  .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:8px;width:40px;height:40px;color:var(--text);cursor:pointer;place-items:center}
 
-  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--brass);z-index:60;transition:width .1s linear}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;padding:10px 16px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
+  .btn:hover{border-color:var(--text-3);transform:translateY(-1px)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(14,26,44,.72);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line2)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .mark{font-family:"Fraunces",serif;font-weight:600;font-size:21px;letter-spacing:.02em;color:var(--ivory);display:inline-flex;align-items:center;gap:11px}
-  .mark .dot{width:7px;height:7px;border-radius:50%;background:var(--brass);box-shadow:0 0 10px var(--brass)}
-  .nav-links{display:flex;gap:32px;align-items:center}
-  .nav-links a{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--slate);position:relative;padding:4px 0;transition:color .2s}
-  .nav-links a:hover,.nav-links a.active{color:var(--ivory)}
-  .nav-links a.active::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:var(--brass);box-shadow:0 0 8px var(--brass)}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--ivory);padding:8px}
+  section{padding:88px 0;border-top:1px solid var(--border)}
+  section.alt{background:var(--bg-soft)}
+  .kicker{font-size:13px;font-weight:600;color:var(--accent-text);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(26px,3.2vw,32px);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin-bottom:12px}
+  .lead{color:var(--text-2);font-size:17px;max-width:62ch}
+  .sec-head{margin-bottom:40px}
 
-  .hero{padding:120px 0 96px;position:relative}
-  .hero .eyebrow{margin-bottom:26px;opacity:0;animation:rise .8s ease .1s forwards}
-  .hero h1{font-family:"Fraunces",serif;font-weight:500;line-height:.98;letter-spacing:-.015em;font-size:clamp(52px,9.5vw,116px)}
-  .hero h1 .l1{display:block;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) .22s forwards}
-  .hero h1 .l2{display:block;font-style:italic;color:var(--brass);opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) .36s forwards}
-  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-  .hero-line{height:1px;background:linear-gradient(90deg,var(--brass),transparent);width:0;margin:34px 0 30px;animation:grow 1.2s ease .7s forwards}
-  @keyframes grow{to{width:min(440px,80%)}}
-  .lede{font-size:clamp(18px,2.3vw,23px);max-width:640px;color:#C7CFDB;line-height:1.5;opacity:0;animation:rise .9s ease .55s forwards}
-  .lede b{color:var(--ivory);font-weight:600}
-  .lede .hl{color:var(--brass);font-weight:600}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;opacity:0;animation:rise .9s ease .7s forwards}
-  .btn{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em;padding:13px 24px;border-radius:3px;border:1px solid var(--line);transition:all .22s;display:inline-flex;align-items:center;gap:9px}
-  .btn-primary{background:var(--brass);color:#10192a;border-color:var(--brass);font-weight:500}
-  .btn-primary:hover{background:#dabd86;transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(203,168,106,.7)}
-  .btn-ghost{color:var(--ivory)}
-  .btn-ghost:hover{border-color:var(--brass);color:var(--brass);transform:translateY(-2px)}
-  .scrollcue{margin-top:64px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--slate);text-transform:uppercase;display:flex;align-items:center;gap:12px;opacity:0;animation:rise .9s ease 1s forwards}
-  .scrollcue .bar{width:34px;height:1px;background:var(--slate);position:relative;overflow:hidden}
-  .scrollcue .bar::after{content:"";position:absolute;inset:0;background:var(--brass);transform:translateX(-100%);animation:sweep 2.4s ease-in-out infinite}
-  @keyframes sweep{50%{transform:translateX(0)}100%{transform:translateX(100%)}}
+  .hero{padding:72px 0 64px;border-top:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--ok);background:var(--ok-soft);border:1px solid rgba(21,128,61,.22);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+  .status .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+  .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin-bottom:14px}
+  .hero .role{font-size:clamp(18px,2.1vw,22px);color:var(--text);font-weight:500;letter-spacing:-.01em;margin-bottom:18px}
+  .hero .role span{color:var(--accent-text)}
+  .hero p.intro{color:var(--text-2);font-size:17px;max-width:56ch;margin-bottom:28px}
+  .hero p.intro b{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--text-3)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{width:15px;height:15px}
 
-  .ticker{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:20px 0;overflow:hidden;background:var(--bg3);position:relative;z-index:2}
-  .ticker-track{display:flex;gap:46px;width:max-content;animation:scroll 34s linear infinite}
-  .ticker-track span{font-family:"Fraunces",serif;font-style:italic;font-size:22px;color:#5b6b80;white-space:nowrap;display:inline-flex;align-items:center;gap:46px}
-  .ticker-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.7}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-  .ticker:hover .ticker-track{animation-play-state:paused}
+  .term{background:var(--code-bg);color:var(--code-text);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--code-line);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--code-line)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:#334155;display:block}
+  .term-bar span{margin-left:10px;color:var(--code-dim);font-size:12px}
+  .term-body{padding:18px 18px 20px}
+  .term .c{color:var(--code-dim)}
+  .term .k{color:#7dd3fc}
+  .term .g{color:#86efac}
+  .term table{width:100%;border-collapse:collapse;margin:12px 0 16px}
+  .term th,.term td{text-align:left;padding:7px 0;border-bottom:1px dashed var(--code-line);font-weight:400}
+  .term th{color:var(--code-dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+  .term td:not(:first-child),.term th:not(:first-child){text-align:right}
+  .term ul{list-style:none;display:grid;gap:5px}
 
-  section{padding:104px 0;position:relative}
-  section+section{border-top:1px solid var(--line2)}
-  .sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:54px;flex-wrap:wrap}
-  .sec-head .idx{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--brass)}
-  .sec-head h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(32px,5vw,52px);letter-spacing:-.01em;line-height:1.05}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin-top:56px}
+  .fact{padding:20px 22px;border-left:1px solid var(--border)}
+  .fact:first-child{border-left:none}
+  .fact b{display:block;font-size:21px;letter-spacing:-.02em;font-weight:700}
+  .fact span{font-size:13.5px;color:var(--text-3)}
 
-  .about-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:72px;align-items:start}
-  .about-grid p{font-size:17.5px;color:#BCC6D4;margin-bottom:20px}
-  .about-grid p b{color:var(--ivory);font-weight:600}
-  .about-grid p .hl{color:var(--brass);font-weight:600}
-  .glance{display:grid;gap:0}
-  .stat{padding:20px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:18px}
-  .stat:last-child{border-bottom:1px solid var(--line)}
-  .stat .num{font-family:"Fraunces",serif;font-size:46px;font-weight:600;color:var(--brass);line-height:1;min-width:78px}
-  .stat .lbl{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--slate);letter-spacing:.03em}
+  .feature{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+  .feature h3{font-size:20px;letter-spacing:-.02em;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:500;color:var(--text-2);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
+  .feature .sub{color:var(--text-3);font-size:14.5px;margin-bottom:16px}
+  .points{list-style:none;display:grid;gap:12px;margin:6px 0 22px}
+  .points li{position:relative;padding-left:24px;color:var(--text-2);font-size:15px}
+  .points li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .points b{color:var(--text);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:12.5px;font-weight:500;color:var(--text-2);background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;padding:3px 9px}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .inv h4{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:16px}
+  .inv ol{list-style:none;counter-reset:i;display:grid;gap:14px}
+  .inv li{counter-increment:i;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--text-2);align-items:start}
+  .inv li::before{content:counter(i);width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent-text);font-size:12.5px;font-weight:600;display:grid;place-items:center}
+  .inv .note{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:14px;color:var(--text-3)}
 
-  .work{display:flex;flex-direction:column;gap:0}
-  .proj{display:grid;grid-template-columns:64px 1fr;gap:28px;padding:44px 0;border-top:1px solid var(--line2);position:relative}
-  .proj:last-child{border-bottom:1px solid var(--line2)}
-  .proj .pidx{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--brass);padding-top:8px}
-  .proj-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:6px}
-  .proj-name{font-family:"Fraunces",serif;font-size:clamp(28px,3.4vw,38px);font-weight:600;line-height:1.05;transition:color .25s}
-  .proj:hover .proj-name{color:var(--brass)}
-  .proj-role{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--slate);white-space:nowrap}
-  .proj-sub{color:var(--brass);font-size:14px;font-family:"JetBrains Mono",monospace;margin-bottom:16px;letter-spacing:.02em}
-  .proj p{color:#B4BFCE;font-size:16px;max-width:70ch;margin-bottom:18px}
-  .proj p b{color:var(--ivory);font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#A9B5C5;border:1px solid var(--line2);border-radius:100px;padding:5px 13px;background:rgba(255,255,255,.02);transition:all .2s}
-  .proj:hover .chip{border-color:var(--line)}
+  .timeline{display:grid;gap:20px}
+  .job{display:grid;grid-template-columns:200px 1fr;gap:28px}
+  .job .when{font-size:14px;color:var(--text-3);padding-top:28px}
+  .job .when b{display:block;color:var(--text-2);font-weight:600}
+  .job h3{font-size:19px;letter-spacing:-.01em;margin-bottom:2px}
+  .job .org{color:var(--text-3);font-size:14.5px;margin-bottom:16px}
+  .job p.desc{color:var(--text-2);font-size:15px;margin-bottom:12px}
+  .projects{display:grid;gap:16px}
+  .proj{border-top:1px solid var(--border);padding-top:16px}
+  .proj:first-child{border-top:none;padding-top:0}
+  .proj h4{font-size:15.5px;font-weight:600;margin-bottom:3px}
+  .proj h4 span{font-weight:400;color:var(--text-3)}
+  .proj p{color:var(--text-2);font-size:15px;margin-bottom:10px}
 
-  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line2);border:1px solid var(--line2);border-radius:8px;overflow:hidden}
-  .cap{background:var(--bg);padding:30px 28px;transition:background .25s}
-  .cap:hover{background:var(--bg2)}
-  .cap h3{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:16px;font-weight:500}
-  .cap ul{list-style:none}
-  .cap li{padding:7px 0;font-size:15px;color:#C2CBD8;border-bottom:1px solid var(--line2)}
-  .cap li:last-child{border-bottom:none}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .skills .card{padding:22px}
+  .skills h3{font-size:15px;margin-bottom:12px}
 
-  .cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .cred{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:30px 32px;transition:transform .25s,border-color .25s}
-  .cred:hover{transform:translateY(-3px);border-color:var(--line)}
-  .cred .eyebrow{font-size:11px;margin-bottom:16px}
-  .cred h4{font-family:"Fraunces",serif;font-size:24px;font-weight:600;line-height:1.22;margin-bottom:6px}
-  .cred p{color:var(--slate);font-size:14.5px}
-  .cred .docref{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--brass);display:inline-block;margin-top:8px;border-bottom:1px solid var(--brass-dim);padding-bottom:2px;transition:.2s}
-  .cred .docref:hover{border-color:var(--brass)}
-  .proj .docref{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--brass);display:inline-block;margin-top:16px;border-bottom:1px solid var(--brass-dim);padding-bottom:2px;transition:.2s}
-  .proj .docref:hover{border-color:var(--brass)}
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .creds .card{padding:24px}
+  .creds .label{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:12px}
+  .creds h3{font-size:16px;line-height:1.35;margin-bottom:4px}
+  .creds p{font-size:14.5px;color:var(--text-2)}
+  .creds .item+.item{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+  .creds .extra{margin-top:12px}
+  .textlink{display:inline-flex;align-items:center;gap:5px;color:var(--accent-text);font-weight:500;font-size:14.5px;margin-top:10px}
+  .textlink:hover{text-decoration:underline;text-underline-offset:3px}
+  .textlink svg{width:14px;height:14px}
 
-  .contact{text-align:center;padding:130px 0}
-  .contact .eyebrow{margin-bottom:24px}
-  .contact h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(36px,6.5vw,72px);line-height:1.02;margin-bottom:18px}
-  .contact h2 a{color:var(--brass);position:relative}
-  .contact h2 a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--brass-dim);transition:.25s}
-  .contact h2 a:hover::after{background:var(--brass)}
-  .contact .sub{color:var(--slate);max-width:500px;margin:0 auto 36px;font-size:17px}
-  .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+  .contact{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;box-shadow:var(--shadow)}
+  .contact h2{margin-bottom:8px}
+  .contact .lead{margin-bottom:14px}
+  .contact .email{font-size:18px;font-weight:600;color:var(--accent-text);word-break:break-all}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;max-width:400px}
 
-  footer.foot{padding:38px 0;border-top:1px solid var(--line2);text-align:center}
-  footer.foot p{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--slate);letter-spacing:.04em}
+  footer{border-top:1px solid var(--border);padding:28px 0;font-size:14px;color:var(--text-3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px}.caps{grid-template-columns:1fr 1fr}}
-  @media(max-width:640px){
-    .wrap{padding:0 22px}
-    .nav-links{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line2);max-height:0;overflow:hidden;transition:max-height .32s ease}
-    .nav-links.open{max-height:340px}
-    .nav-links a{padding:17px 24px;width:100%;border-bottom:1px solid var(--line2)}
-    .nav-links a.active::after{display:none}
-    .nav-toggle{display:block}
-    .caps{grid-template-columns:1fr}
-    .cred-grid{grid-template-columns:1fr}
-    section{padding:74px 0}
-    .hero{padding:80px 0 64px}
-    .proj{grid-template-columns:1fr;gap:10px}
-    .proj .pidx{padding-top:0}
+  @media (max-width:900px){
+    .hero-grid,.feature{grid-template-columns:1fr}
+    .hero-grid{gap:40px}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(3){border-left:none}
+    .fact:nth-child(n+3){border-top:1px solid var(--border)}
+    .skills,.creds{grid-template-columns:1fr 1fr}
+    .job{grid-template-columns:1fr;gap:8px}
+    .job .when{padding-top:0;display:flex;gap:4px 10px;flex-wrap:wrap}
+    .contact{grid-template-columns:1fr}
+    .contact-actions{justify-content:flex-start;max-width:none}
   }
-  @media(prefers-reduced-motion:reduce){
-    *{animation:none!important}
-    .reveal{opacity:1;transform:none;transition:none}
-    .hero .eyebrow,.hero h1 .l1,.hero h1 .l2,.lede,.hero-actions,.scrollcue{opacity:1}
-    .hero-line{width:min(440px,80%)}
-    html{scroll-behavior:auto}
+  @media (max-width:760px){
+    .nav-toggle{display:grid}
+    .nav-links{display:none;position:absolute;top:64px;left:-24px;right:-24px;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 24px 16px;gap:2px;box-shadow:var(--shadow)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px}
+    .nav-links a.btn{margin:8px 0 0;justify-content:center;padding:12px}
+    section{padding:64px 0}
+    .hero{padding:40px 0 48px}
+    .skills,.creds{grid-template-columns:1fr}
+    .card{padding:22px}
+    .contact{padding:26px}
+    .term{font-size:12px}
   }
-  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:3px}
+  @media (max-width:480px){
+    .wrap{padding:0 18px}
+    .nav-links{left:-18px;right:-18px;padding:10px 18px 16px}
+    .brand .name{display:none}
+    .hero-actions .btn{flex:1 1 calc(50% - 5px);justify-content:center}
+    .facts{grid-template-columns:1fr}
+    .fact{border-left:none!important;border-top:1px solid var(--border)}
+    .fact:first-child{border-top:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+  @media print{header.nav,.hero-actions,.contact-actions{display:none}section{padding:28px 0}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<div class="grain"></div>
-<div class="glow a"></div>
-<div class="glow b"></div>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="mark"><span class="dot"></span>Muhammad Sazzad Hossain</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    <a href="#top" class="brand" aria-label="Muhammad Sazzad Hossain, back to top"><span class="logo">SH</span><span class="name">Muhammad Sazzad Hossain</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a><a href="Muhammad-Sazzad-Hossain-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#project">Project</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="Muhammad-Sazzad-Hossain-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero" style="border-top:none">
+<main id="main">
+  <section class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">Software Engineer · .NET Backend &amp; Full-Stack · Dhaka, Bangladesh</p>
-      <h1><span class="l1">Muhammad Sazzad</span><span class="l2">Hossain</span></h1>
-      <div class="hero-line"></div>
-      <p class="lede">I build <span class="hl">backend services</span> and <span class="hl">multi-tenant SaaS</span> end to end — from data models, APIs and access control to the interfaces people use every day — in <b>C# and ASP.NET Core</b> and the <b>MERN</b> stack, with Dynamics&nbsp;365 and Azure.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:sazzadfahimse@gmail.com">Get in touch</a>
-        <a class="btn btn-ghost" href="Muhammad-Sazzad-Hossain-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
-        <a class="btn btn-ghost" href="https://github.com/SazzadfahimSW" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-sazzad/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-      <div class="scrollcue"><span class="bar"></span> Scroll to explore</div>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>C#</span><span>TypeScript</span><span>React</span><span>Angular</span><span>ASP.NET Core</span><span>Node.js</span><span>PostgreSQL</span><span>Dynamics 365</span><span>Azure</span><span>MongoDB</span><span>Power Platform</span><span>Docker</span><span>SQL Server</span>
-      <span>C#</span><span>TypeScript</span><span>React</span><span>Angular</span><span>ASP.NET Core</span><span>Node.js</span><span>PostgreSQL</span><span>Dynamics 365</span><span>Azure</span><span>MongoDB</span><span>Power Platform</span><span>Docker</span><span>SQL Server</span>
-    </div>
-  </div>
-
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head"><span class="idx">01</span><h2>A dual-stack engineer who ships</h2></div>
-      <div class="about-grid">
-        <div class="reveal">
-          <p>I'm a software engineer with <span class="hl">three and a half years</span> building and deploying enterprise products at <b>ImpleVista BD</b>. My work spans two stacks most people pick just one of — <b>.NET with Angular</b> on one side, <b>React and Node.js</b> on the other — which lets me own a feature from the database schema all the way to the screen.</p>
-          <p>Most of what I build is <b>multi-tenant SaaS</b>: systems where access control, tenant isolation, and reliable cloud deployment matter as much as the UI. I've also delivered <b>Dynamics 365 and Power Platform</b> work offshore for two Australian clients — Dataverse plug-ins, Azure Functions, Microsoft Graph integrations and Power Platform automations.</p>
-          <p>On my own time I'm building <b>ledger-core</b>, a double-entry ledger service in ASP.NET Core and PostgreSQL, to go deeper on systems that have to stay correct under concurrency and failure.</p>
-          <p>Alongside the product work, I co-authored a <b>peer-reviewed paper</b> on CNN-based brain-tumor classification and hold two Microsoft Power Platform certifications.</p>
+      <div class="hero-grid">
+        <div>
+          <div class="status"><span class="dot"></span>Open to backend and .NET roles · Dhaka or remote</div>
+          <h1>Muhammad Sazzad Hossain</h1>
+          <p class="role">Software engineer building backend services in <span>C# and ASP.NET Core</span></p>
+          <p class="intro">Three and a half years at ImpleVista BD shipping multi-tenant SaaS, a fintech platform and Dynamics&nbsp;365 solutions for Australian clients. Right now I'm building <b>ledger-core</b>, a double-entry ledger that stays correct under concurrency and failure.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="Muhammad-Sazzad-Hossain-Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download résumé</a>
+            <a class="btn" href="mailto:sazzadfahimse@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+            <a class="btn" href="https://github.com/SazzadfahimSW" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/muhammad-sazzad/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+          </div>
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Dhaka, Bangladesh (UTC+6)</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Experienced with remote teams in Australia</span>
+          </div>
         </div>
-        <div class="glance reveal">
-          <div class="stat"><span class="num">3.5</span><span class="lbl">years building<br>software</span></div>
-          <div class="stat"><span class="num">4</span><span class="lbl">production products<br>shipped</span></div>
-          <div class="stat"><span class="num">2</span><span class="lbl">Microsoft<br>certifications</span></div>
-          <div class="stat"><span class="num">1</span><span class="lbl">peer-reviewed<br>publication</span></div>
+
+        <figure class="term" aria-label="ledger-core concurrency benchmark: row lock 105 transfers per second with 0 retries, serializable 80 per second with 420 retries, optimistic versioning 68 per second with 441 conflicts">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>ledger-core · concurrency benchmark</span></div>
+          <div class="term-body">
+            <div class="c">// 200 transfers, 20 concurrent, one hot account</div>
+            <table>
+              <thead><tr><th>strategy</th><th>throughput</th><th>retries</th></tr></thead>
+              <tbody>
+                <tr><td class="k">row lock</td><td>105 /s</td><td>0</td></tr>
+                <tr><td class="k">serializable</td><td>80 /s</td><td>420</td></tr>
+                <tr><td class="k">optimistic</td><td>68 /s</td><td>441</td></tr>
+              </tbody>
+            </table>
+            <ul>
+              <li><span class="g">✓</span> debits = credits on every entry</li>
+              <li><span class="g">✓</span> no transfer applied twice</li>
+              <li><span class="g">✓</span> balances reconcile with the journal</li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>3.5 years</b><span>professional experience</span></div>
+        <div class="fact"><b>PL-400 · PL-900</b><span>Microsoft certified</span></div>
+        <div class="fact"><b>2 clients</b><span>Australian offshore engagements</span></div>
+        <div class="fact"><b>1 paper</b><span>peer-reviewed publication</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="project" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Featured project</p>
+        <h2>ledger-core</h2>
+        <p class="lead">A double-entry ledger service in ASP.NET Core and PostgreSQL. The feature surface is small on purpose: correctness under concurrency and failure is the point.</p>
+      </div>
+      <div class="feature">
+        <div class="card">
+          <h3>How it's built <span class="pill">Personal · ongoing</span></h3>
+          <p class="sub">C# · ASP.NET Core · PostgreSQL · Docker</p>
+          <ul class="points">
+            <li><b>Rules live in the database.</b> A deferred constraint trigger keeps every entry balanced, triggers make the journal append-only, and a composite foreign key makes a line in the wrong currency impossible.</li>
+            <li><b>Concurrency is measured, not assumed.</b> Row locks, serializable isolation with retry and jitter, and optimistic versioning are each benchmarked against a race that lets naive code overdraw an account.</li>
+            <li><b>Balances are checked.</b> Stored balances update in the same transaction as each entry, and a reconciliation endpoint recomputes them from the journal.</li>
+            <li><b>Tested against real Postgres.</b> xUnit integration tests run on Testcontainers in GitHub Actions. An Angular dashboard served by the API is in progress.</li>
+          </ul>
+          <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">C#</span><span class="tag">PostgreSQL</span><span class="tag">Npgsql</span><span class="tag">DbUp</span><span class="tag">xUnit</span><span class="tag">Testcontainers</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Angular</span></div>
+          <div class="links">
+            <a class="btn btn-primary" href="https://github.com/SazzadfahimSW/ledger-core" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View the code</a>
+            <a class="btn" href="https://github.com/SazzadfahimSW/ledger-core/blob/master/docs/decisions.md" target="_blank" rel="noopener">Design decisions</a>
+          </div>
+        </div>
+        <div class="card inv">
+          <h4>Invariants it guarantees</h4>
+          <ol>
+            <li>Every journal entry's debits equal its credits.</li>
+            <li>The signed sum of all entry lines across the ledger is zero.</li>
+            <li>An acknowledged transfer is never applied twice.</li>
+            <li>A stored balance always equals the sum of that account's lines.</li>
+            <li>No entry is modified or deleted after it is written.</li>
+          </ol>
+          <p class="note">Every test in the repository checks one of these.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="work">
+  <section id="experience">
     <div class="wrap">
-      <div class="sec-head"><span class="idx">02</span><h2>Selected work</h2></div>
-      <div class="work">
-        <article class="proj reveal">
-          <div class="pidx">01</div>
-          <div>
-            <div class="proj-head"><div class="proj-name">ledger-core</div><div class="proj-role">Personal · ongoing</div></div>
-            <div class="proj-sub">Double-entry ledger service</div>
-            <p>A ledger where <b>the accounting rules live in PostgreSQL</b>: a deferred constraint trigger keeps every entry balanced, the journal is append-only, and a line in the wrong currency is impossible by construction. I implemented and <b>benchmarked three concurrency strategies</b> — row locks, serializable isolation with retries, and optimistic versioning — against a race that lets naive code overdraw an account, with a reconciliation endpoint and <b>integration tests against real Postgres</b> via Testcontainers.</p>
-            <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">C#</span><span class="chip">PostgreSQL</span><span class="chip">xUnit</span><span class="chip">Testcontainers</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Angular</span></div>
-            <a class="docref" href="https://github.com/SazzadfahimSW/ledger-core" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <div class="sec-head">
+        <p class="kicker">Experience</p>
+        <h2>Where I've worked</h2>
+        <p class="lead">Product engineering at ImpleVista BD, plus offshore engagements delivered through ImpleVista for two Australian clients.</p>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div class="when"><b>May 2023 – Present</b>Dhaka, Bangladesh</div>
+          <div class="card">
+            <h3>Software Engineer</h3>
+            <p class="org">ImpleVista BD Limited · Software Engineer since Aug 2024, Junior Software Engineer May 2023 – Jul 2024</p>
+            <div class="projects">
+              <div class="proj">
+                <h4>CUBIS <span>· fintech platform for a co-operative credit union league</span></h4>
+                <p>Features across the ASP.NET Core back end, Angular front end and SQL Server database, including REST APIs with JWT authentication, tenant-scoped data access and role-based access control.</p>
+                <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">C#</span><span class="tag">Angular</span><span class="tag">SQL Server</span></div>
+              </div>
+              <div class="proj">
+                <h4>IV Trip <span>· multi-tenant travel management SaaS</span></h4>
+                <p>Role-based access where each user's navigation and routes are generated at login from stored permissions, so a role's view changes without a redeploy. Built a reusable Kanban module and maintain tenant-aware admin and customer back ends with JWT auth and rate limiting.</p>
+                <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Redux Toolkit</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+              </div>
+              <div class="proj">
+                <h4>IVHR <span>· construction HR and project management</span></h4>
+                <p>Document management with OCR text extraction on upload and Azure Blob Storage, so every file is searchable by keyword. I own the product's Azure Pipelines CI/CD with Docker and fix the production issues it surfaces.</p>
+                <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Azure Blob</span><span class="tag">Azure Pipelines</span><span class="tag">Docker</span></div>
+              </div>
+            </div>
           </div>
         </article>
-        <article class="proj reveal">
-          <div class="pidx">02</div>
-          <div>
-            <div class="proj-head"><div class="proj-name">IV Trip</div><div class="proj-role">Full-stack · 2023–present</div></div>
-            <div class="proj-sub">Multi-tenant travel management platform</div>
-            <p>Engineered a <b>role-based access system</b> where each tenant's navigation and route permissions are generated at login from the database — no redeploys to change what a role can see. Built a <b>visa-booking Kanban board</b> and maintain a dual-backend, tenant-aware architecture with JWT auth and rate limiting.</p>
-            <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Redux Toolkit</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Tailwind</span></div>
+
+        <article class="job">
+          <div class="when"><b>Jun 2026 – Sep 2026</b>Remote, offshore</div>
+          <div class="card">
+            <h3>Dataverse and Microsoft Graph developer</h3>
+            <p class="org">Monarch360, Australia · through ImpleVista</p>
+            <p class="desc">Designed a generic C# Dataverse plug-in that provisions SharePoint Document Sets for model-driven app records through Microsoft Graph, with the transport behind an interface so moving off SharePoint REST touched one class. Delivered an asset register for a utility client on Dataverse: a 17+ table schema, security roles, ALM across environments and a React dashboard.</p>
+            <div class="tags"><span class="tag">C# / .NET</span><span class="tag">Dataverse</span><span class="tag">Microsoft Graph</span><span class="tag">SharePoint</span><span class="tag">React</span><span class="tag">Fluent UI</span></div>
           </div>
         </article>
-        <article class="proj reveal">
-          <div class="pidx">03</div>
-          <div>
-            <div class="proj-head"><div class="proj-name">IVHR</div><div class="proj-role">Full-stack · 2023–present</div></div>
-            <div class="proj-sub">Construction HR & project-management system</div>
-            <p>Built a <b>document system with OCR-powered search</b> — text is extracted from PDFs, images, and Word files on upload so any document is findable by keyword. Unified every file source into one <b>Azure Blob</b> library, designed the project/task data layer, and own the <b>Azure CI/CD pipeline</b> end to end.</p>
-            <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Azure Blob</span><span class="chip">Azure Pipelines</span><span class="chip">Docker</span><span class="chip">OCR</span></div>
-          </div>
-        </article>
-        <article class="proj reveal">
-          <div class="pidx">04</div>
-          <div>
-            <div class="proj-head"><div class="proj-name">AvantCare</div><div class="proj-role">Dynamics 365 · May 2024–Feb 2026</div></div>
-            <div class="proj-sub">Care-management solution · offshore for Illuminance Solutions, Perth</div>
-            <p>Developed and maintained <b>Dynamics 365 plugins in C#/.NET</b> and <b>Azure Functions</b> extending the platform with custom integrations, built embedded UI with Angular, React, and Power Apps, and automated workflows with Power Automate — collaborating with the Perth delivery team in Agile sprints.</p>
-            <div class="chips"><span class="chip">Dynamics 365</span><span class="chip">C# / .NET</span><span class="chip">Azure Functions</span><span class="chip">Power Apps</span><span class="chip">Power Automate</span><span class="chip">Angular</span></div>
-          </div>
-        </article>
-        <article class="proj reveal">
-          <div class="pidx">05</div>
-          <div>
-            <div class="proj-head"><div class="proj-name">CUBIS</div><div class="proj-role">Full-stack · 2023–present</div></div>
-            <div class="proj-sub">Fintech platform for a co-operative credit union league</div>
-            <p>Develop features across an <b>ASP.NET Core</b> backend and <b>Angular</b> frontend serving the organisation's financial operations, with a focus on code review, maintainability, and regulatory compliance.</p>
-            <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">C#</span><span class="chip">Angular</span><span class="chip">SQL Server</span></div>
-          </div>
-        </article>
-        <article class="proj reveal">
-          <div class="pidx">06</div>
-          <div>
-            <div class="proj-head"><div class="proj-name">Monarch360</div><div class="proj-role">Dataverse · Jun–Sep 2026</div></div>
-            <div class="proj-sub">SharePoint document sets and an asset register · offshore for Monarch360, Australia</div>
-            <p>Designed a <b>generic C# Dataverse plug-in</b> that provisions SharePoint Document Sets for model-driven app records through <b>Microsoft Graph</b>, with the transport behind an interface so moving off SharePoint REST touched one class. Delivered an <b>asset register for a utility client</b> on Dataverse: a 17+ table schema, security roles, ALM across environments and a React dashboard.</p>
-            <div class="chips"><span class="chip">C# / .NET</span><span class="chip">Dataverse</span><span class="chip">Microsoft Graph</span><span class="chip">SharePoint</span><span class="chip">React</span><span class="chip">Fluent UI</span></div>
+
+        <article class="job">
+          <div class="when"><b>May 2024 – Feb 2026</b>Remote, offshore</div>
+          <div class="card">
+            <h3>Dynamics 365 developer</h3>
+            <p class="org">Illuminance Solutions, Perth · through ImpleVista · AvantCare care-management solution</p>
+            <p class="desc">Dynamics 365 plug-ins in C#/.NET and Azure Functions for custom integrations and background processing; web resources in Angular, React and Power Apps; workflows in Power Automate. Worked in Scrum and Kanban sprints with the Perth delivery team.</p>
+            <div class="tags"><span class="tag">Dynamics 365</span><span class="tag">C# / .NET</span><span class="tag">Azure Functions</span><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Angular</span></div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="capabilities">
+  <section id="skills" class="alt">
     <div class="wrap">
-      <div class="sec-head"><span class="idx">03</span><h2>What I work with</h2></div>
-      <div class="caps reveal">
-        <div class="cap"><h3>Languages</h3><ul><li>C#</li><li>TypeScript</li><li>JavaScript</li></ul></div>
-        <div class="cap"><h3>Frontend</h3><ul><li>React</li><li>Angular</li><li>Redux Toolkit</li><li>Tailwind CSS</li></ul></div>
-        <div class="cap"><h3>Backend</h3><ul><li>ASP.NET Core</li><li>Node.js / Express</li><li>REST · OData · Microsoft Graph</li><li>xUnit · Testcontainers</li></ul></div>
-        <div class="cap"><h3>Cloud & DevOps</h3><ul><li>Azure App Service</li><li>Azure Functions · Blob</li><li>Azure Pipelines · GitHub Actions</li><li>Docker · Git</li></ul></div>
-        <div class="cap"><h3>Data</h3><ul><li>PostgreSQL</li><li>SQL Server</li><li>MongoDB</li><li>Dataverse</li></ul></div>
-        <div class="cap"><h3>Microsoft Platform</h3><ul><li>Dynamics 365</li><li>Power Apps</li><li>Power Automate</li></ul></div>
+      <div class="sec-head">
+        <p class="kicker">Skills</p>
+        <h2>What I work with</h2>
+      </div>
+      <div class="skills">
+        <div class="card"><h3>Backend</h3><div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">REST APIs</span><span class="tag">JWT · RBAC</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Microsoft Graph</span><span class="tag">OData</span></div></div>
+        <div class="card"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span><span class="tag">Dataverse</span><span class="tag">Redis</span></div></div>
+        <div class="card"><h3>Testing and DevOps</h3><div class="tags"><span class="tag">xUnit</span><span class="tag">Testcontainers</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure Pipelines</span><span class="tag">Git</span></div></div>
+        <div class="card"><h3>Cloud</h3><div class="tags"><span class="tag">Azure App Service</span><span class="tag">Azure Functions</span><span class="tag">Blob Storage</span><span class="tag">Application Insights</span></div></div>
+        <div class="card"><h3>Front end</h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Angular</span><span class="tag">Redux Toolkit</span><span class="tag">Tailwind CSS</span></div></div>
+        <div class="card"><h3>Microsoft platform</h3><div class="tags"><span class="tag">Dynamics 365</span><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Solution ALM</span></div></div>
       </div>
     </div>
   </section>
 
   <section id="credentials">
     <div class="wrap">
-      <div class="sec-head"><span class="idx">04</span><h2>Certified & published</h2></div>
-      <div class="cred-grid">
-        <div class="cred reveal"><p class="eyebrow">Microsoft Certification</p><h4>Power Platform Developer Associate</h4><p>PL-400 · Microsoft Certified · 2025</p></div>
-        <div class="cred reveal"><p class="eyebrow">Microsoft Certification</p><h4>Power Platform Fundamentals</h4><p>PL-900 · Microsoft Certified · 2025</p></div>
-        <div class="cred reveal"><p class="eyebrow">Publication · Applied Sciences, 2023</p><h4>CNN-Based Classification of MRI Brain Tumors</h4><p>A deep convolutional approach to classifying MRI-based brain tumors.</p><a class="docref" href="https://doi.org/10.3390/app13010312" target="_blank" rel="noopener">Read the paper ↗</a></div>
-        <div class="cred reveal"><p class="eyebrow">Education</p><h4>B.Sc. in Computer Science & Engineering</h4><p>East West University · Graduated January 2022</p></div>
+      <div class="sec-head">
+        <p class="kicker">Credentials</p>
+        <h2>Certifications, education and research</h2>
+      </div>
+      <div class="creds">
+        <div class="card">
+          <p class="label">Certifications</p>
+          <div class="item"><h3>Power Platform Developer Associate</h3><p>Microsoft PL-400 · 2025</p></div>
+          <div class="item"><h3>Power Platform Fundamentals</h3><p>Microsoft PL-900 · 2025</p></div>
+        </div>
+        <div class="card">
+          <p class="label">Education</p>
+          <h3>B.Sc. in Computer Science and Engineering</h3>
+          <p>East West University, Dhaka · Graduated January 2022</p>
+          <p class="extra">English: IELTS overall band 7</p>
+        </div>
+        <div class="card">
+          <p class="label">Publication</p>
+          <h3>A CNN-Based Strategy to Classify MRI-Based Brain Tumors Using Deep Convolutional Network</h3>
+          <p>Applied Sciences, 2023 · co-author</p>
+          <a class="textlink" href="https://doi.org/10.3390/app13010312" target="_blank" rel="noopener">Read the paper
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section id="contact" class="alt">
     <div class="wrap">
-      <p class="eyebrow">05 · Contact</p>
-      <h2>Let's build something.<br><a href="mailto:sazzadfahimse@gmail.com">sazzadfahimse@gmail.com</a></h2>
-      <p class="sub">Open to backend, .NET and full-stack engineering roles, in Bangladesh or remote. The fastest way to reach me is email.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:sazzadfahimse@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-sazzad/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/SazzadfahimSW" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-ghost" href="Muhammad-Sazzad-Hossain-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
-        <a class="btn btn-ghost" href="tel:+8801348060558">+880 1348-060558</a>
+      <div class="contact">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Hiring for a backend or .NET role?</h2>
+          <p class="lead">I'm open to roles in Bangladesh or remote with teams in Australia, Europe or the US. Email is the fastest way to reach me.</p>
+          <a class="email" href="mailto:sazzadfahimse@gmail.com">sazzadfahimse@gmail.com</a>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:sazzadfahimse@gmail.com">Email me</a>
+          <a class="btn" href="Muhammad-Sazzad-Hossain-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/muhammad-sazzad/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/SazzadfahimSW" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="tel:+8801348060558">+880 1348-060558</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap"><p>© <span id="yr"></span> Muhammad Sazzad Hossain · Designed & built from scratch</p></div>
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Muhammad Sazzad Hossain</p>
+    <p>Plain HTML and CSS, hosted on GitHub Pages</p>
+  </div>
 </footer>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  const prog = document.getElementById('progress');
-  const onScroll = () => { const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight); prog.style.width=(p*100)+'%'; };
-  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  const toggle=document.getElementById('navToggle'), links=document.getElementById('navLinks');
-  toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded',false);}));
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  const navA=[...document.querySelectorAll('.nav-links a')];
-  const secs=navA.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const spy=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(s=>spy.observe(s));
+  const toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+  const setOpen = (open) => {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
 </script>
 </body>
 </html>
