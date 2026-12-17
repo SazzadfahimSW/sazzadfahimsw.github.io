@@ -79,7 +79,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
-            href={profile.resumePath}
+            href={profile.resumeHref}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
@@ -118,7 +118,7 @@ export function Header() {
           ))}
           <li>
             <a
-              href={profile.resumePath}
+              href={profile.resumeHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}

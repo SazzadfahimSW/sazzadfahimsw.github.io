@@ -19,6 +19,7 @@ export const profile: Profile = {
   phoneDisplay: "+880 1348-060558",
   siteUrl: "https://sazzadfahimsw.github.io",
   resumePath: "/Muhammad-Sazzad-Hossain-Resume.pdf",
+  resumeHref: `/Muhammad-Sazzad-Hossain-Resume.pdf?v=${process.env.NEXT_PUBLIC_RESUME_VERSION ?? ""}`,
   github: "https://github.com/SazzadfahimSW",
   linkedin: "https://www.linkedin.com/in/muhammad-sazzad/",
   description:

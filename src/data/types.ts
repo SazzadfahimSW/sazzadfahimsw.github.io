@@ -20,6 +20,7 @@ export type Profile = {
   phoneDisplay: string;
   siteUrl: string;
   resumePath: string;
+  resumeHref: string;
   github: string;
   linkedin: string;
   description: string;

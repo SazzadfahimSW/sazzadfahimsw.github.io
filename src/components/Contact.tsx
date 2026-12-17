@@ -33,7 +33,7 @@ export function Contact() {
                 <MailIcon />
                 Email me
               </ButtonLink>
-              <ButtonLink href={profile.resumePath} external>
+              <ButtonLink href={profile.resumeHref} external>
                 <DownloadIcon />
                 Résumé (PDF)
               </ButtonLink>

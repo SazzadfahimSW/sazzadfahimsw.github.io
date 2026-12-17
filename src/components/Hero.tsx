@@ -29,7 +29,7 @@ export function Hero() {
               {profile.intro} <strong className="font-semibold text-fg">{profile.introHighlight}</strong>
             </p>
             <div className="animate-fade-up mt-8 grid grid-cols-2 gap-2.5 [animation-delay:240ms] sm:flex sm:flex-wrap">
-              <ButtonLink variant="primary" href={profile.resumePath} external>
+              <ButtonLink variant="primary" href={profile.resumeHref} external>
                 <DownloadIcon />
                 Download résumé
               </ButtonLink>
