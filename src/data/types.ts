@@ -32,6 +32,10 @@ export type Fact = {
   label: string;
 };
 
+export type ProjectLink = LinkItem & {
+  icon: "live" | "code" | "docs";
+};
+
 export type BenchmarkRow = {
   strategy: string;
   throughput: string;
@@ -47,12 +51,13 @@ export type FeaturedProject = {
   invariants: string[];
   invariantsNote: string;
   tags: string[];
-  links: LinkItem[];
+  links: ProjectLink[];
   benchmark: {
     title: string;
     setup: string;
     rows: BenchmarkRow[];
     checks: string[];
+    note: string;
   };
 };
 

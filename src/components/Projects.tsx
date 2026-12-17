@@ -1,9 +1,15 @@
 import { featuredProject, workProjects } from "@/data/projects";
 import { ButtonLink } from "./Button";
-import { ArrowUpRightIcon, BookIcon, GitHubIcon } from "./Icons";
+import { ArrowUpRightIcon, BookIcon, GitHubIcon, GlobeIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 import { Tags } from "./Tags";
+
+const linkIcons = {
+  live: GlobeIcon,
+  code: GitHubIcon,
+  docs: BookIcon,
+};
 
 export function Projects() {
   const p = featuredProject;
@@ -12,7 +18,7 @@ export function Projects() {
       id="projects"
       kicker="Projects"
       title="Selected work"
-      lead="A backend project I'm building in the open, and products I've shipped at work and for clients."
+      lead="A backend project of my own, live and open source, and products I've shipped at work and for clients."
       alt
     >
       <Reveal className="card overflow-hidden">
@@ -38,14 +44,15 @@ export function Projects() {
               <Tags items={p.tags} label="Technologies" />
             </div>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <ButtonLink variant="primary" href={p.links[0].href} external>
-                <GitHubIcon />
-                {p.links[0].label}
-              </ButtonLink>
-              <ButtonLink href={p.links[1].href} external>
-                <BookIcon />
-                {p.links[1].label}
-              </ButtonLink>
+              {p.links.map((link, i) => {
+                const Icon = linkIcons[link.icon];
+                return (
+                  <ButtonLink key={link.href} variant={i === 0 ? "primary" : undefined} href={link.href} external>
+                    <Icon />
+                    {link.label}
+                  </ButtonLink>
+                );
+              })}
             </div>
           </div>
           <div className="border-t border-line bg-bg-alt/60 p-6 sm:p-8 lg:border-l lg:border-t-0">

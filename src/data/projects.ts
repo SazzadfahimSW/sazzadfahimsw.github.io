@@ -5,7 +5,7 @@ export const featuredProject: FeaturedProject = {
   tagline:
     "A double-entry ledger service in ASP.NET Core and PostgreSQL. The feature surface is small on purpose: correctness under concurrency and failure is the point.",
   status: "Personal",
-  stack: "C# · ASP.NET Core · PostgreSQL · Docker",
+  stack: "C# · ASP.NET Core · PostgreSQL · Angular · Docker",
   points: [
     {
       title: "Rules live in the database.",
@@ -30,8 +30,9 @@ export const featuredProject: FeaturedProject = {
     "An acknowledged transfer is never applied twice.",
     "A stored balance always equals the sum of that account's lines.",
     "No entry is modified or deleted after it is written.",
+    "A request can only touch accounts inside its own workspace.",
   ],
-  invariantsNote: "Every test in the repository checks one of these.",
+  invariantsNote: "Each one has a test that fails if it stops being true.",
   tags: [
     "ASP.NET Core",
     "C#",
@@ -45,25 +46,28 @@ export const featuredProject: FeaturedProject = {
     "Angular",
   ],
   links: [
-    { label: "View the code", href: "https://github.com/SazzadfahimSW/ledger-core" },
+    { label: "Live app", href: "https://ledger-core-3b66.onrender.com", icon: "live" },
+    { label: "View the code", href: "https://github.com/SazzadfahimSW/ledger-core", icon: "code" },
     {
       label: "Design decisions",
       href: "https://github.com/SazzadfahimSW/ledger-core/blob/master/docs/decisions.md",
+      icon: "docs",
     },
   ],
   benchmark: {
     title: "ledger-core · concurrency benchmark",
     setup: "// 200 transfers, 20 concurrent, one hot account",
     rows: [
-      { strategy: "row lock", throughput: "105 /s", retries: "0" },
-      { strategy: "serializable", throughput: "80 /s", retries: "420" },
-      { strategy: "optimistic", throughput: "68 /s", retries: "441" },
+      { strategy: "row lock", throughput: "78 /s", retries: "0" },
+      { strategy: "optimistic", throughput: "44 /s", retries: "727" },
+      { strategy: "serializable", throughput: "42 /s", retries: "845" },
     ],
     checks: [
       "debits = credits on every entry",
       "no transfer applied twice",
       "balances reconcile with the journal",
     ],
+    note: "Without a lock, 40 transfers of $100 against a balance that covers 24 commit 33 and leave the account $900 overdrawn.",
   },
 };
 

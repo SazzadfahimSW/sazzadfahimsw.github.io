@@ -43,6 +43,9 @@ export function BenchmarkCard({ benchmark }: { benchmark: FeaturedProject["bench
             </li>
           ))}
         </ul>
+        <p className="mt-4 border-t border-white/5 pt-4 font-sans text-[12.5px] leading-relaxed text-slate-400">
+          {benchmark.note}
+        </p>
       </div>
     </figure>
   );
