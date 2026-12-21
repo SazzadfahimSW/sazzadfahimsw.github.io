@@ -13,20 +13,8 @@ export function Hero() {
         className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
       />
       <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-6 sm:pt-20 lg:pb-20 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
-          <div>
-            <picture className="animate-fade-up mb-7 block aspect-[750/668] w-64 overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] sm:w-72">
-              <source srcSet="/headshot.webp?v=3" type="image/webp" />
-              <img
-                src="/headshot.jpg?v=3"
-                alt={`Photo of ${profile.name}`}
-                width={750}
-                height={668}
-                fetchPriority="high"
-                decoding="async"
-                className="size-full object-cover"
-              />
-            </picture>
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-x-14 lg:gap-y-8">
+          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-ok/25 bg-ok-soft px-3 py-1 text-[13px] font-medium text-ok">
               <span className="animate-pulse-dot size-1.5 rounded-full bg-ok" />
               {profile.status}
@@ -69,7 +57,21 @@ export function Hero() {
               </span>
             </div>
           </div>
-          <div className="animate-fade-up [animation-delay:200ms]">
+          <div className="animate-fade-up order-first -mb-4 lg:order-none lg:col-start-2 lg:row-start-1 lg:mb-0 lg:self-end lg:justify-self-center">
+            <picture className="block size-28 overflow-hidden rounded-full border border-line bg-surface shadow-[var(--shadow-card)] ring-4 ring-bg sm:size-32 lg:size-52">
+              <source srcSet="/headshot.webp?v=4" type="image/webp" />
+              <img
+                src="/headshot.jpg?v=4"
+                alt={`Photo of ${profile.name}`}
+                width={380}
+                height={380}
+                fetchPriority="high"
+                decoding="async"
+                className="size-full object-cover"
+              />
+            </picture>
+          </div>
+          <div className="animate-fade-up [animation-delay:200ms] lg:col-start-2 lg:row-start-2 lg:self-start">
             <BenchmarkCard benchmark={featuredProject.benchmark} />
           </div>
         </div>
