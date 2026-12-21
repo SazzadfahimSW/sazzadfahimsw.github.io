@@ -16,9 +16,9 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
           <div>
             <picture className="animate-fade-up mb-6 block size-24 overflow-hidden rounded-full border border-line bg-surface shadow-[var(--shadow-card)] ring-4 ring-bg sm:size-28">
-              <source srcSet="/headshot.webp" type="image/webp" />
+              <source srcSet="/headshot.webp?v=2" type="image/webp" />
               <img
-                src="/headshot.jpg"
+                src="/headshot.jpg?v=2"
                 alt={`Photo of ${profile.name}`}
                 width={360}
                 height={360}
