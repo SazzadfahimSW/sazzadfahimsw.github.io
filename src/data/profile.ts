@@ -8,9 +8,8 @@ export const profile: Profile = {
   roleLead: "Software engineer building backend services in",
   roleFocus: "C# and ASP.NET Core",
   intro:
-    "Three and a half years at ImpleVista BD shipping multi-tenant SaaS, a fintech platform and Dynamics 365 solutions for Australian clients. I also built and deployed",
-  introHighlight:
-    "ledger-core, a double-entry ledger that stays correct under concurrency and failure.",
+    "Three and a half years at ImpleVista BD shipping multi-tenant SaaS, a fintech platform and Dynamics 365 solutions for Australian clients.",
+  introHighlight: "",
   status: "Open to backend and .NET roles · Dhaka or remote",
   location: "Dhaka, Bangladesh (UTC+6)",
   remote: "Experienced with remote teams in Australia",

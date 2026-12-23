@@ -26,7 +26,8 @@ export function Hero() {
               {profile.roleLead} <span className="text-accent-fg">{profile.roleFocus}</span>
             </p>
             <p className="animate-fade-up mt-5 max-w-xl text-[17px] leading-relaxed text-fg-2 [animation-delay:180ms]">
-              {profile.intro} <strong className="font-semibold text-fg">{profile.introHighlight}</strong>
+              {profile.intro}
+              {profile.introHighlight ? <> <strong className="font-semibold text-fg">{profile.introHighlight}</strong></> : null}
             </p>
             <div className="animate-fade-up mt-8 grid grid-cols-2 gap-2.5 [animation-delay:240ms] sm:flex sm:flex-wrap">
               <ButtonLink variant="primary" href={profile.resumeHref} external>
