@@ -9,7 +9,7 @@ export function Experience() {
       id="experience"
       kicker="Experience"
       title="Where I've worked"
-      lead="Product engineering at ImpleVista BD, plus offshore engagements delivered through ImpleVista for two Australian clients."
+      lead="Product engineering at ImpleVista BD, including client projects I delivered as part of my ImpleVista role for two Australian customers."
     >
       <ol className="relative space-y-8 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-line md:before:left-[calc(11rem+7px)]">
         {roles.map((role, i) => (

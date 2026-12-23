@@ -41,7 +41,7 @@ export const profile: Profile = {
 export const facts: Fact[] = [
   { value: "3.5 years", label: "professional experience" },
   { value: "PL-400 · PL-900", label: "Microsoft certified" },
-  { value: "2 clients", label: "Australian offshore engagements" },
+  { value: "2 clients", label: "Australian client projects at ImpleVista" },
   { value: "1 paper", label: "peer-reviewed publication" },
 ];
 

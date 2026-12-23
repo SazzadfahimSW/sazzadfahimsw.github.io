@@ -82,7 +82,7 @@ export const workProjects: WorkProject[] = [
   {
     name: "Document Set provisioning plug-in",
     summary: "Dataverse to SharePoint integration",
-    context: "Monarch360, Australia",
+    context: "ImpleVista BD, for Monarch360 (Australia)",
     body: "A generic C# Dataverse plug-in that provisions SharePoint Document Sets for model-driven app records through Microsoft Graph, with the transport behind an interface so moving off SharePoint REST touched one class.",
     tags: ["C# / .NET", "Dataverse", "Microsoft Graph", "SharePoint"],
   },

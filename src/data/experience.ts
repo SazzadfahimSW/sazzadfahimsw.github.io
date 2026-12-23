@@ -16,10 +16,10 @@ export const roles: Role[] = [
   },
   {
     title: "Dataverse and Microsoft Graph developer",
-    company: "Monarch360, Australia · through ImpleVista",
-    location: "Remote, offshore",
+    company: "ImpleVista BD Limited · client project for Monarch360, Australia",
+    location: "Dhaka, Bangladesh",
     period: "Jun 2026 – Sep 2026",
-    detail: "Offshore engagement",
+    detail: "Client project within my ImpleVista role",
     highlights: [
       "Designed a generic C# Dataverse plug-in that provisions SharePoint Document Sets through Microsoft Graph.",
       "Delivered an asset register for a utility client on Dataverse: a 17+ table schema, security roles, ALM across environments and a React dashboard.",
@@ -28,10 +28,10 @@ export const roles: Role[] = [
   },
   {
     title: "Dynamics 365 developer",
-    company: "Illuminance Solutions, Perth · through ImpleVista",
-    location: "Remote, offshore",
+    company: "ImpleVista BD Limited · client project for Illuminance Solutions, Perth",
+    location: "Dhaka, Bangladesh",
     period: "May 2024 – Feb 2026",
-    detail: "AvantCare care-management solution",
+    detail: "Client project within my ImpleVista role: AvantCare care-management solution",
     highlights: [
       "Dynamics 365 plug-ins in C#/.NET and Azure Functions for custom integrations and background processing.",
       "Web resources in Angular, React and Power Apps, and workflows in Power Automate.",
