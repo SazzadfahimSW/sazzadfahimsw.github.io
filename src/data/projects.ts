@@ -1,4 +1,4 @@
-import type { FeaturedProject, WorkProject } from "./types";
+import type { FeaturedProject, PersonalProject, WorkProject } from "./types";
 
 export const featuredProject: FeaturedProject = {
   name: "ledger-core",
@@ -70,6 +70,52 @@ export const featuredProject: FeaturedProject = {
     note: "Without a lock, 40 transfers of $100 against a balance that covers 24 commit 33 and leave the account $900 overdrawn.",
   },
 };
+
+export const personalProjects: PersonalProject[] = [
+  {
+    name: "Real-Time Chat",
+    tagline:
+      "A direct and group chat app in ASP.NET Core and Angular, where SignalR, Redis and RabbitMQ each have one job, and messages are neither lost nor shown twice when connections drop.",
+    status: "Personal",
+    points: [
+      {
+        title: "Each piece of infrastructure has one job.",
+        body: "SignalR carries messages, Redis tracks presence and fans messages out between hub instances, and RabbitMQ keeps unread counts with retries and a dead-letter queue, outside the delivery path.",
+      },
+      {
+        title: "Retries and reconnects are safe.",
+        body: "Each message carries a client-generated id behind a unique index, so a retried send can't duplicate. Messages are stored before they're broadcast, and a reconnecting client catches up from its cursor.",
+      },
+      {
+        title: "Groups and file sharing.",
+        body: "Group chats with member management and invite links. Files and images upload straight to S3-compatible storage on Supabase through presigned URLs.",
+      },
+      {
+        title: "Secure sign-in.",
+        body: "PBKDF2 password hashing, 15-minute access tokens and refresh tokens. The Angular 20 and Tailwind client is served by the API and deployed on Render.",
+      },
+    ],
+    tags: [
+      "ASP.NET Core",
+      "C#",
+      "SignalR",
+      "Redis",
+      "RabbitMQ",
+      "MongoDB",
+      "Angular",
+      "Tailwind CSS",
+      "Docker",
+    ],
+    links: [
+      { label: "Live app", href: "https://realtime-chat-619t.onrender.com", icon: "live" },
+      {
+        label: "View the code",
+        href: "https://github.com/SazzadfahimSW/Real-Time-Chat-Application",
+        icon: "code",
+      },
+    ],
+  },
+];
 
 export const workProjects: WorkProject[] = [
   {

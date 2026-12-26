@@ -1,4 +1,4 @@
-import { featuredProject, workProjects } from "@/data/projects";
+import { featuredProject, personalProjects, workProjects } from "@/data/projects";
 import { ButtonLink } from "./Button";
 import { ArrowUpRightIcon, BookIcon, GitHubIcon, GlobeIcon } from "./Icons";
 import { Reveal } from "./Reveal";
@@ -18,7 +18,7 @@ export function Projects() {
       id="projects"
       kicker="Projects"
       title="Selected work"
-      lead="A backend project of my own, live and open source, and products I've shipped at work and for clients."
+      lead="Backend projects of my own, live and open source, and products I've shipped at work and for clients."
       alt
     >
       <Reveal className="card overflow-hidden">
@@ -71,6 +71,36 @@ export function Projects() {
           </div>
         </div>
       </Reveal>
+
+      {personalProjects.map((project) => (
+        <Reveal key={project.name} className="card mt-6 p-6 sm:p-8">
+          <span className="text-[13px] text-fg-3">{project.status}</span>
+          <h3 className="mt-3 font-mono text-2xl font-semibold tracking-tight">{project.name}</h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-fg-2">{project.tagline}</p>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-8">
+            {project.points.map((point) => (
+              <li key={point.title} className="relative pl-5 text-[15px] leading-relaxed text-fg-2">
+                <span aria-hidden="true" className="absolute left-0 top-[0.62em] size-1.5 rounded-full bg-accent" />
+                <strong className="font-semibold text-fg">{point.title}</strong> {point.body}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6">
+            <Tags items={project.tags} label="Technologies" />
+          </div>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            {project.links.map((link, i) => {
+              const Icon = linkIcons[link.icon];
+              return (
+                <ButtonLink key={link.href} variant={i === 0 ? "primary" : undefined} href={link.href} external>
+                  <Icon />
+                  {link.label}
+                </ButtonLink>
+              );
+            })}
+          </div>
+        </Reveal>
+      ))}
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {workProjects.map((project, i) => (

@@ -61,6 +61,15 @@ export type FeaturedProject = {
   };
 };
 
+export type PersonalProject = {
+  name: string;
+  tagline: string;
+  status: string;
+  points: { title: string; body: string }[];
+  tags: string[];
+  links: ProjectLink[];
+};
+
 export type WorkProject = {
   name: string;
   summary: string;
