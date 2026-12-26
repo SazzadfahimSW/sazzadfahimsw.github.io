@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "Muhammad Sazzad Hossain",
   shortName: "Sazzad Hossain",
   initials: "SH",
-  title: "Software Engineer (.NET Backend)",
+  title: "Software Engineer",
   roleLead: "Software engineer building backend services in",
   roleFocus: "C# and ASP.NET Core",
   intro:
