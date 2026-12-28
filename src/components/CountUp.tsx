@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 export function CountUp({ value, className = "" }: { value: string; className?: string }) {
   const match = /^(\d+(?:\.\d+)?)(.*)$/.exec(value);
   const ref = useRef<HTMLSpanElement>(null);
-  const [text, setText] = useState(value);
+  const [text, setText] = useState(value.replace(/-/g, "\u2011"));
 
   useEffect(() => {
     const node = ref.current;

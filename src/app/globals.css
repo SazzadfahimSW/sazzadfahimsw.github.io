@@ -171,7 +171,7 @@
 .x-soc a:hover { transform: translateY(-2px); }
 .x-tog { position: relative; width: 56px; height: 30px; border-radius: 999px; border: 2px solid var(--fg-3); background: transparent; cursor: pointer; padding: 0; color: var(--fg-3); }
 .x-tog-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 999px; background: var(--head); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-.x-tog[aria-pressed="false"] .x-tog-knob { transform: translateX(26px); }
+.x-tog[aria-pressed="true"] .x-tog-knob { transform: translateX(26px); }
 .x-tog svg { position: absolute; top: 6.5px; width: 13px; height: 13px; }
 .x-tog-sun { left: 7px; }
 .x-tog-moon { right: 7px; }
