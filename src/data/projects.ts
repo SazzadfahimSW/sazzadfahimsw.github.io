@@ -126,18 +126,18 @@ export const workProjects: WorkProject[] = [
     tags: ["ASP.NET Core", "C#", "Angular", "SQL Server"],
   },
   {
-    name: "Document Set provisioning plug-in",
-    summary: "Dataverse to SharePoint integration",
-    context: "ImpleVista BD, for Monarch360 (Australia)",
-    body: "A generic C# Dataverse plug-in that provisions SharePoint Document Sets for model-driven app records through Microsoft Graph, with the transport behind an interface so moving off SharePoint REST touched one class.",
-    tags: ["C# / .NET", "Dataverse", "Microsoft Graph", "SharePoint"],
-  },
-  {
     name: "IV Trip",
     summary: "Multi-tenant travel management SaaS",
     context: "ImpleVista BD",
     body: "Role-based access where each user's navigation and routes are generated at login from stored permissions, so a role's view changes without a redeploy. Built a reusable Kanban module and maintain tenant-aware back ends with JWT auth and rate limiting.",
     tags: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
+  },
+  {
+    name: "Document Set provisioning plug-in",
+    summary: "Dataverse to SharePoint integration",
+    context: "ImpleVista BD, for Monarch360 (Australia)",
+    body: "A generic C# Dataverse plug-in that provisions SharePoint Document Sets for model-driven app records through Microsoft Graph, with the transport behind an interface so moving off SharePoint REST touched one class.",
+    tags: ["C# / .NET", "Dataverse", "Microsoft Graph", "SharePoint"],
   },
   {
     name: "IVHR",

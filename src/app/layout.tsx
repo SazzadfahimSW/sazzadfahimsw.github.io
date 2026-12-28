@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(!s&&m)){d.classList.add('dark')}}catch(e){}})();`;
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var s=localStorage.getItem('theme');if(s!=='light'){d.classList.add('dark')}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -37,8 +37,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
+    { media: "(prefers-color-scheme: light)", color: "#171b24" },
+    { media: "(prefers-color-scheme: dark)", color: "#171b24" },
   ],
 };
 

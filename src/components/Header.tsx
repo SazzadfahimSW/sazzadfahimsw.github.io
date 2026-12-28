@@ -1,134 +1,123 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navItems, profile } from "@/data/profile";
-import { CloseIcon, MenuIcon } from "./Icons";
+import { profile } from "@/data/profile";
+import {
+  BadgeIcon,
+  BoxIcon,
+  BriefcaseIcon,
+  ChatIcon,
+  ClockIcon,
+  CloseIcon,
+  CodeIcon,
+  FileIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  MenuIcon,
+  UserIcon,
+} from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
+
+const sideItems = [
+  { id: "about", label: "About", Icon: UserIcon },
+  { id: "projects", label: "Projects", Icon: BriefcaseIcon },
+  { id: "shipped", label: "Shipped", Icon: BoxIcon },
+  { id: "experience", label: "Experience", Icon: ClockIcon },
+  { id: "skills", label: "Skills", Icon: CodeIcon },
+  { id: "credentials", label: "Credentials", Icon: BadgeIcon },
+  { id: "contact", label: "Contact", Icon: ChatIcon },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("about");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sections = navItems
-      .map((item) => document.querySelector<HTMLElement>(item.href))
-      .filter((el): el is HTMLElement => el !== null);
-    if (typeof IntersectionObserver === "undefined" || sections.length === 0) return;
+    if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
-        }
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-40% 0px -55% 0px" },
     );
-    sections.forEach((s) => observer.observe(s));
+    for (const item of sideItems) {
+      const el = document.getElementById(item.id);
+      if (el) observer.observe(el);
+    }
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
-    <header
-      className={`no-print sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${
-        scrolled || open ? "border-line bg-bg/85" : "border-transparent bg-bg/60"
-      }`}
-    >
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-white"
-      >
-        Skip to content
-      </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
-        <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight" aria-label={`${profile.name}, back to top`}>
-          <span className="grid size-8 place-items-center rounded-lg bg-accent text-[13px] font-bold text-white">
-            {profile.initials}
-          </span>
-          <span className="hidden text-[15px] sm:inline">{profile.name}</span>
-        </a>
-
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={active === item.href ? "true" : undefined}
-              className={`rounded-md px-3 py-2 text-[14.5px] font-medium transition-colors hover:text-fg ${
-                active === item.href ? "text-fg" : "text-fg-2"
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a
-            href={profile.resumeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden h-9 items-center rounded-lg bg-accent px-3.5 text-[14.5px] font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
-          >
-            Resume
-          </a>
+    <>
+      <header className={`x-top no-print ${scrolled ? "is-scrolled" : ""}`}>
+        <div className="x-top-l">
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            className="x-ib x-menu"
+            aria-label="Open menu"
             aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-9 place-items-center rounded-lg border border-line text-fg md:hidden [&_svg]:size-5"
+            aria-controls="x-side"
+            onClick={() => setOpen(true)}
           >
-            {open ? <CloseIcon /> : <MenuIcon />}
+            <MenuIcon />
           </button>
+          <ThemeToggle />
         </div>
-      </div>
-
-      <nav
-        id="mobile-nav"
-        aria-label="Mobile"
-        className={`border-t border-line px-5 pb-4 pt-2 md:hidden ${open ? "block" : "hidden"}`}
-      >
-        <ul className="flex flex-col">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-2 py-3 text-[15px] font-medium text-fg-2 hover:bg-bg-alt hover:text-fg"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href={profile.resumeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="mt-2 flex justify-center rounded-lg bg-accent px-4 py-3 text-[15px] font-medium text-white"
-            >
-              Download resume
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </header>
+        <nav className="x-soc" aria-label="Profiles">
+          <a className="x-ib" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <GitHubIcon />
+          </a>
+          <a className="x-ib" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <LinkedInIcon />
+          </a>
+          <a className="x-ib" href={`mailto:${profile.email}`} aria-label="Email">
+            <MailIcon />
+          </a>
+        </nav>
+        <a className="x-hire" href="#contact">
+          Hire me
+        </a>
+      </header>
+      {open ? <div className="x-scrim" aria-hidden="true" onClick={() => setOpen(false)} /> : null}
+      <aside id="x-side" className={`x-side no-print ${open ? "is-open" : ""}`} aria-label="Sections">
+        <button type="button" className="x-ib x-side-close" aria-label="Close menu" onClick={() => setOpen(false)}>
+          <CloseIcon />
+        </button>
+        {sideItems.map(({ id, label, Icon }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={active === id ? "is-active" : ""}
+            aria-current={active === id ? "true" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            <Icon />
+            <span>{label}</span>
+          </a>
+        ))}
+        <a href={profile.resumeHref} target="_blank" rel="noopener noreferrer">
+          <FileIcon />
+          <span>Resume</span>
+        </a>
+      </aside>
+    </>
   );
 }

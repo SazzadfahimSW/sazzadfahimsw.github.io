@@ -11,15 +11,15 @@ export default function HomePage() {
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" className="x-main">
         <Hero />
         <Projects />
         <Experience />
         <Skills />
         <Credentials />
         <Contact />
+        <Footer />
       </main>
-      <Footer />
     </>
   );
 }

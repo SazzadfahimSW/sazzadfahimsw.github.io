@@ -129,3 +129,27 @@ export function LinkedInIcon(props: IconProps) {
     </svg>
   );
 }
+
+function Icon({ paths, ...props }: IconProps & { paths: React.ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...stroke} {...props}>
+      {paths}
+    </svg>
+  );
+}
+
+export const UserIcon = (p: IconProps) => <Icon {...p} paths={<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>} />;
+export const BriefcaseIcon = (p: IconProps) => <Icon {...p} paths={<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5h6v2M3 12h18" /></>} />;
+export const BoxIcon = (p: IconProps) => <Icon {...p} paths={<><path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M3 8l9 5 9-5M12 13v8" /></>} />;
+export const ClockIcon = (p: IconProps) => <Icon {...p} paths={<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>} />;
+export const CodeIcon = (p: IconProps) => <Icon {...p} paths={<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" />} />;
+export const BadgeIcon = (p: IconProps) => <Icon {...p} paths={<><circle cx="12" cy="9" r="5" /><path d="M9 13.5 8 21l4-2 4 2-1-7.5" /></>} />;
+export const ChatIcon = (p: IconProps) => <Icon {...p} paths={<path d="M4 5h16v11H9l-5 4z" />} />;
+export const FileIcon = (p: IconProps) => <Icon {...p} paths={<><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></>} />;
+export const ArrowRightIcon = (p: IconProps) => <Icon {...p} paths={<path d="M5 12h14M13 6l6 6-6 6" />} />;
+export const ChevronDownIcon = (p: IconProps) => <Icon {...p} paths={<path d="m6 9 6 6 6-6" />} />;
+export const ChatArt = (p: IconProps) => <Icon {...p} paths={<><path d="M3 5h13v9H8l-5 4z" /><path d="M19 9h2v9l-3-2.5h-6.5v-2" /></>} />;
+export const CoinArt = (p: IconProps) => <Icon {...p} paths={<><circle cx="12" cy="12" r="8.5" /><path d="M12 6.5v11M9.2 9.3h4.3a1.6 1.6 0 0 1 0 3.2h-3a1.6 1.6 0 0 0 0 3.2h4.3" /></>} />;
+export const DocArt = (p: IconProps) => <Icon {...p} paths={<><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 13h6M9 16.5h4" /></>} />;
+export const PlaneArt = (p: IconProps) => <Icon {...p} paths={<><path d="M2.5 13l19-8-7.5 16-2.3-6.6z" /><path d="M11.7 14.4l9.8-9.4" /></>} />;
+export const PeopleArt = (p: IconProps) => <Icon {...p} paths={<><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9.5" r="2.3" /><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M15.5 14.6c2.7.2 4.7 2.2 4.7 5" /></>} />;

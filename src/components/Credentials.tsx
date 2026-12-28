@@ -1,48 +1,43 @@
 import { certifications, education, publication } from "@/data/credentials";
 import { ArrowUpRightIcon } from "./Icons";
+import { Panel } from "./Panel";
 import { Reveal } from "./Reveal";
-import { Section } from "./Section";
-
-const label = "text-xs font-semibold uppercase tracking-wider text-fg-3";
 
 export function Credentials() {
   return (
-    <Section id="credentials" kicker="Credentials" title="Certifications, education and research">
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Reveal className="card p-6 sm:p-7">
-          <p className={label}>Certifications</p>
-          <ul className="mt-4 space-y-4">
-            {certifications.map((c) => (
-              <li key={c.name}>
-                <h3 className="font-semibold tracking-tight">{c.name}</h3>
-                <p className="mt-0.5 text-sm text-fg-3">{c.detail}</p>
-              </li>
-            ))}
-          </ul>
+    <Panel id="credentials" title="Credentials">
+      <div className="x-tiles">
+        <Reveal className="x-tile">
+          <p className="x-where">Certifications</p>
+          {certifications.map((c) => (
+            <div key={c.name} className="x-tile-item">
+              <h3>{c.name}</h3>
+              <p>{c.detail}</p>
+            </div>
+          ))}
         </Reveal>
-        <Reveal delay={70} className="card p-6 sm:p-7">
-          <p className={label}>Education</p>
-          <h3 className="mt-4 font-semibold tracking-tight">{education.degree}</h3>
-          <p className="mt-0.5 text-sm text-fg-3">
-            {education.school} · {education.detail}
-          </p>
-          <p className="mt-4 text-sm text-fg-2">{education.extra}</p>
+        <Reveal delay={60} className="x-tile">
+          <p className="x-where">Education</p>
+          <div className="x-tile-item">
+            <h3>{education.degree}</h3>
+            <p>
+              {education.school} · {education.detail}
+            </p>
+            <p>{education.extra}</p>
+          </div>
         </Reveal>
-        <Reveal delay={140} className="card p-6 sm:p-7">
-          <p className={label}>Publication</p>
-          <h3 className="mt-4 font-semibold leading-snug tracking-tight">{publication.title}</h3>
-          <p className="mt-1 text-sm text-fg-3">{publication.venue}</p>
-          <a
-            href={publication.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg hover:text-accent-hover [&_svg]:size-4"
-          >
-            Read the paper
-            <ArrowUpRightIcon />
-          </a>
+        <Reveal delay={120} className="x-tile">
+          <p className="x-where">Publication</p>
+          <div className="x-tile-item">
+            <h3>{publication.title}</h3>
+            <p>{publication.venue}</p>
+            <a className="x-soft x-inline" href={publication.href} target="_blank" rel="noopener noreferrer">
+              Read the paper
+              <ArrowUpRightIcon />
+            </a>
+          </div>
         </Reveal>
       </div>
-    </Section>
+    </Panel>
   );
 }
